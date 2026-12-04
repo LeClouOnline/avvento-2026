@@ -2,12 +2,13 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calendario dell'Avvento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>le Clou online - Calendario dell'Avvento</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #1a2634;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #243b55 0%, #141e30 100%);
       color: #f4f4f4;
       display: flex;
       justify-content: center;
@@ -16,84 +17,370 @@
       margin: 0;
       padding: 20px;
       text-align: center;
+      overflow-x: hidden;
     }
+
+    /* --- SCHERMATA PACCO REGALO --- */
+    .gift-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 400px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .gift-wrapper.opening {
+      transform: scale(1.15);
+      opacity: 0;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      background: linear-gradient(135deg, #c0392b 0%, #96281b 100%);
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 2px 10px rgba(255,255,255,0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 30px auto 24px;
+      cursor: pointer;
+      animation: idleWobble 2.5s infinite ease-in-out;
+    }
+
+    /* Coperchio del pacco */
+    .gift-lid {
+      position: absolute;
+      top: -22px;
+      left: -10px;
+      width: 260px;
+      height: 44px;
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+      z-index: 3;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-wrapper.opening .gift-lid {
+      transform: translateY(-70px) rotate(-12deg);
+    }
+
+    /* Nastri dorati */
+    .ribbon-v {
+      position: absolute;
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, #d4ac0d, #f7dc6f, #d4ac0d);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    .ribbon-h {
+      position: absolute;
+      height: 34px;
+      width: 100%;
+      background: linear-gradient(180deg, #d4ac0d, #f7dc6f, #d4ac0d);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+    .gift-lid .ribbon-v {
+      height: 100%;
+      z-index: 4;
+    }
+
+    /* Etichetta "le Clou online" sul pacco */
+    .gift-tag {
+      position: relative;
+      z-index: 5;
+      background: #fffdf7;
+      color: #1a2634;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 2px solid #d4ac0d;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+      transform: rotate(-3deg);
+    }
+    .gift-tag .brand {
+      display: block;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 1.35rem;
+      color: #96281b;
+      letter-spacing: 0.5px;
+    }
+    .gift-tag .day-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #555;
+    }
+
+    /* Testo istruzioni scuotimento */
+    .shake-prompt {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f7dc6f;
+      margin: 8px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .phone-icon {
+      display: inline-block;
+      animation: shakePhone 1.2s infinite ease-in-out;
+    }
+    .sub-hint {
+      font-size: 0.9rem;
+      color: #bdc3c7;
+      margin: 0 0 16px;
+    }
+
+    /* --- SCHEDA CONTENUTO SBLOCCATO --- */
     .card {
+      display: none;
       background: #243447;
       border-radius: 16px;
       padding: 28px;
       max-width: 480px;
       width: 100%;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
       border: 1px solid #384c63;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    h1 { color: #f5b041; margin-top: 0; }
-    p { line-height: 1.6; font-size: 1.1rem; }
-    img {
+    .card.visible { display: block; }
+    .card h1 { color: #f5b041; margin-top: 0; font-size: 1.6rem; }
+    .card p { line-height: 1.6; font-size: 1.1rem; }
+    .card img {
       max-width: 100%;
       border-radius: 10px;
       margin: 16px 0;
     }
     .btn {
       display: inline-block;
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 12px 24px;
       background: #c0392b;
       color: white;
       text-decoration: none;
       border-radius: 8px;
       font-weight: bold;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: #d4ac0d;
+      color: #141e30;
+    }
+
+    /* Animazioni */
+    @keyframes idleWobble {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-2deg); }
+      40% { transform: rotate(2deg); }
+      60% { transform: rotate(-1deg); }
+      80% { transform: rotate(1deg); }
+    }
+    @keyframes shakePhone {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      75% { transform: rotate(18deg); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
 <body>
+
+  <!-- 1. SCHERMATA PACCO REGALO -->
+  <div class="gift-wrapper" id="giftScreen" style="display: none;">
+    <div class="gift-box" id="giftBox">
+      <div class="gift-lid"><div class="ribbon-v"></div></div>
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+      <div class="gift-tag">
+        <span class="brand">le Clou online</span>
+        <span class="day-badge" id="tagDay">Giorno --</span>
+      </div>
+    </div>
+
+    <div class="shake-prompt">
+      <span class="phone-icon">📱</span>
+      <span>Scuoti per aprire!</span>
+    </div>
+    <p class="sub-hint" id="subHint">Agita il telefono per scartare la sorpresa di oggi</p>
+
+    <!-- Pulsante visibile su iOS per autorizzare l'accelerometro -->
+    <button class="btn btn-gold" id="iosPermBtn" style="display: none;">
+      Attiva sensore e scuoti
+    </button>
+  </div>
+
+  <!-- 2. SCHERMATA SORPRESA SBLOCCATA (O MESSAGGIO DI BLOCCO) -->
   <div class="card" id="contenitore">
     <p>Caricamento sorpresa...</p>
   </div>
 
   <script>
-    async function caricaGiorno() {
-      const params = new URLSearchParams(window.location.search);
-      const giorno = parseInt(params.get('giorno'), 10);
-      const testMode = params.get('test') === '1'; // Aggiungi &test=1 all'URL per provare in anticipo
-      const box = document.getElementById('contenitore');
+    const params = new URLSearchParams(window.location.search);
+    const giorno = parseInt(params.get('giorno'), 10);
+    const testMode = params.get('test') === '1';
 
+    const giftScreen = document.getElementById('giftScreen');
+    const giftBox = document.getElementById('giftBox');
+    const box = document.getElementById('contenitore');
+    const iosPermBtn = document.getElementById('iosPermBtn');
+    const subHint = document.getElementById('subHint');
+
+    let isOpened = false;
+    let datiGiorno = null;
+
+    async function inizializza() {
       if (!giorno || giorno < 1 || giorno > 24) {
-        box.innerHTML = '<h1>🎄 Calendario dell\'Avvento</h1><p>Inquadra il QR code del giorno corrispondente!</p>';
+        box.classList.add('visible');
+        box.innerHTML = '<h1>🎄 le Clou online</h1><p>Inquadra il QR code del giorno corrispondente per aprire il tuo pacco!</p>';
         return;
       }
 
-      // Controllo anti-spoiler: verifica che sia almeno il giorno X di dicembre 2026
+      // Controllo anti-spoiler (Dicembre 2026)
       const oggi = new Date();
-      const dataSblocco = new Date(2026, 11, giorno); // Mese 11 = Dicembre in JS (0-indexed)
+      const dataSblocco = new Date(2026, 11, giorno); // 11 = Dicembre
 
       if (oggi < dataSblocco && !testMode) {
-        box.innerHTML = `<h1>🔒 Casella ${giorno}</h1><p>Troppo presto! Questa sorpresa si sbloccherà il <strong>${giorno} dicembre</strong>.</p>`;
+        box.classList.add('visible');
+        box.innerHTML = `<h1>🔒 Casella ${giorno}</h1><p>Troppo presto! Questo pacco di <strong>le Clou online</strong> si potrà scartare il <strong>${giorno} dicembre</strong>.</p>`;
         return;
       }
 
+      // Pre-carica i dati del JSON in background mentre il pacco è chiuso
       try {
-        // Parametro nocache per evitare che il browser mostri vecchie versioni del JSON
         const res = await fetch(`contenuti.json?v=${Date.now()}`);
         const dati = await res.json();
-        const info = dati[String(giorno)];
-
-        if (!info || (!info.titolo && !info.testo && !info.immagine)) {
-          box.innerHTML = `<h1>🎁 Giorno ${giorno}</h1><p>Gli elfi stanno ancora preparando questa sorpresa. Riprova tra poco!</p>`;
-          return;
-        }
-
-        let html = `<h1>${info.titolo || 'Giorno ' + giorno}</h1>`;
-        if (info.immagine) html += `<img src="${info.immagine}" alt="Sorpresa giorno ${giorno}">`;
-        if (info.testo) html += `<p>${info.testo}</p>`;
-        if (info.link) html += `<a class="btn" href="${info.link}" target="_blank">Apri sorpresa</a>`;
-
-        box.innerHTML = html;
+        datiGiorno = dati[String(giorno)];
       } catch (e) {
-        box.innerHTML = '<h1>Errore</h1><p>Impossibile caricare la sorpresa al momento.</p>';
+        datiGiorno = { errore: true };
       }
+
+      // Mostra il pacco chiuso
+      document.getElementById('tagDay').textContent = `Giorno ${giorno}`;
+      giftScreen.style.display = 'flex';
+
+      attivaRilevamentoScuotimento();
     }
 
-    caricaGiorno();
+    function apriPacco() {
+      if (isOpened) return;
+      isOpened = true;
+
+      // Vibrazione fisica su smartphone supportati (Android)
+      if (navigator.vibrate) {
+        navigator.vibrate([80, 40, 120]);
+      }
+
+      // Animazione apertura coperchio e dissolvenza
+      giftScreen.classList.add('opening');
+
+      setTimeout(() => {
+        giftScreen.style.display = 'none';
+        mostraContenuto();
+      }, 420);
+    }
+
+    function mostraContenuto() {
+      box.classList.add('visible');
+
+      if (!datiGiorno || datiGiorno.errore) {
+        box.innerHTML = '<h1>Errore</h1><p>Impossibile caricare la sorpresa al momento. Riprova tra poco!</p>';
+        return;
+      }
+
+      if (!datiGiorno.titolo && !datiGiorno.testo && !datiGiorno.immagine) {
+        box.innerHTML = `<h1>🎁 Giorno ${giorno}</h1><p>Gli elfi di <strong>le Clou online</strong> stanno ancora impacchettando questa sorpresa. Riprova tra poco!</p>`;
+        return;
+      }
+
+      let html = `<h1>${datiGiorno.titolo || 'Giorno ' + giorno}</h1>`;
+      if (datiGiorno.immagine) html += `<img src="${datiGiorno.immagine}" alt="Sorpresa giorno ${giorno}">`;
+      if (datiGiorno.testo) html += `<p>${datiGiorno.testo}</p>`;
+      if (datiGiorno.link) html += `<a class="btn" href="${datiGiorno.link}" target="_blank">Apri sorpresa</a>`;
+
+      box.innerHTML = html;
+    }
+
+    function attivaRilevamentoScuotimento() {
+      // Gestione permessi specifica per iOS 13+ (Safari su iPhone/iPad)
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        iosPermBtn.style.display = 'inline-block';
+        subHint.textContent = 'Su iPhone tocca il pulsante qui sotto, poi scuoti il telefono';
+
+        iosPermBtn.addEventListener('click', async () => {
+          try {
+            const stato = await DeviceMotionEvent.requestPermission();
+            if (stato === 'granted') {
+              iosPermBtn.style.display = 'none';
+              subHint.textContent = 'Perfetto! Ora scuoti il telefono per aprire';
+              ascoltaAccelerometro();
+            } else {
+              // Se l'utente rifiuta il sensore, apre con un tocco sul pacco
+              apriPacco();
+            }
+          } catch (err) {
+            apriPacco();
+          }
+        });
+      } else {
+        // Android e altri browser: parte subito senza permessi extra
+        ascoltaAccelerometro();
+      }
+
+      // Fallback di emergenza: se qualcuno è da PC o ha sensori bloccati, un doppio tap sul pacco lo apre
+      let tapCount = 0;
+      giftBox.addEventListener('click', () => {
+        tapCount++;
+        if (tapCount >= 2) apriPacco();
+      });
+    }
+
+    function ascoltaAccelerometro() {
+      let lastX = null, lastY = null, lastZ = null;
+      const sogliaScuotimento = 18; // Sensibilità dello scuotimento (più basso = più sensibile)
+
+      window.addEventListener('devicemotion', (event) => {
+        if (isOpened) return;
+
+        const acc = event.accelerationIncludingGravity || event.acceleration;
+        if (!acc || acc.x === null) return;
+
+        if (lastX !== null) {
+          const deltaX = Math.abs(acc.x - lastX);
+          const deltaY = Math.abs(acc.y - lastY);
+          const deltaZ = Math.abs(acc.z - lastZ);
+
+          if ((deltaX + deltaY + deltaZ) > sogliaScuotimento) {
+            apriPacco();
+          }
+        }
+
+        lastX = acc.x;
+        lastY = acc.y;
+        lastZ = acc.z;
+      });
+    }
+
+    inizializza();
   </script>
 </body>
 </html>
