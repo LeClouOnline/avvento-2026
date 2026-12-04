@@ -22,5 +22,29 @@
     "testo": "",
     "immagine": "",
     "link": "https://www.instagram.com/p/DgX1pWADYQp/?gwpx=cHVtNDNxOWNvbHc0"
+  },
+  "5": {
+    "titolo": "Giorno 5",
+    "testo": "",
+    "immagine": "media/giorno5.png",
+    "link": ""
+  },
+  "6": {
+    "titolo": "Giorno 6",
+    "testo": "",
+    "immagine": "media/giorno6.png",
+    "link": ""
+  },
+  "8": {
+    "titolo": "Giorno 8",
+    "testo": "",
+    "immagine": "media/giorno8.png",
+    "link": ""
+  },
+  "9": {
+    "titolo": "Giorno 9",
+    "testo": "",
+    "immagine": "media/giorno9.jpeg",
+    "link": ""
   }
 }
