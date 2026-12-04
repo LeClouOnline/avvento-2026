@@ -10,5 +10,17 @@
     "testo": "",
     "immagine": "media/giorno2.png",
     "link": ""
+  },
+  "3": {
+    "titolo": "Giorno 3",
+    "testo": "",
+    "immagine": "",
+    "link": ""
+  },
+  "4": {
+    "titolo": "Giorno 4",
+    "testo": "",
+    "immagine": "",
+    "link": "https://www.instagram.com/p/DgX1pWADYQp/?gwpx=cHVtNDNxOWNvbHc0"
   }
 }
