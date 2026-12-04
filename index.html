@@ -307,6 +307,13 @@
         return;
       }
 
+      // Se c'è un link, apre subito il link appena si scarta il pacco
+      if (datiGiorno.link) {
+        box.innerHTML = `<h1>🎁 ${datiGiorno.titolo || 'Sorpresa!'}</h1><p>Apertura in corso...</p>`;
+        window.location.href = datiGiorno.link;
+        return;
+      }
+
       if (!datiGiorno.titolo && !datiGiorno.testo && !datiGiorno.immagine) {
         box.innerHTML = `<h1>🎁 Giorno ${giorno}</h1><p>Gli elfi di <strong>le Clou online</strong> stanno ancora impacchettando questa sorpresa. Riprova tra poco!</p>`;
         return;
@@ -315,7 +322,6 @@
       let html = `<h1>${datiGiorno.titolo || 'Giorno ' + giorno}</h1>`;
       if (datiGiorno.immagine) html += `<img src="${datiGiorno.immagine}" alt="Sorpresa giorno ${giorno}">`;
       if (datiGiorno.testo) html += `<p>${datiGiorno.testo}</p>`;
-      if (datiGiorno.link) html += `<a class="btn" href="${datiGiorno.link}" target="_blank">Apri sorpresa</a>`;
 
       box.innerHTML = html;
     }
