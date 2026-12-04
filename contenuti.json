@@ -1,15 +1,14 @@
 {
   "1": {
-    "titolo": "Giorno 1 - Sorpresa!",
-    "testo": "Apertura in corso...",
-    "immagine": "",
-    "link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "redirect": true
+    "titolo": "Giorno 1",
+    "testo": "",
+    "immagine": "media/giorno1.png",
+    "link": ""
   },
   "2": {
     "titolo": "Giorno 2",
-    "testo": "Oggi niente foto, ma una canzone da ascoltare:",
-    "immagine": "",
-    "link": "https://www.youtube.com/watch?v=..."
+    "testo": "",
+    "immagine": "media/giorno2.png",
+    "link": ""
   }
 }
