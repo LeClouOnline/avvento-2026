@@ -1,0 +1,14 @@
+{
+  "1": {
+    "titolo": "Giorno 1 - Si comincia!",
+    "testo": "Ecco il primo indizio per la sorpresa di oggi...",
+    "immagine": "media/giorno1.jpg",
+    "link": ""
+  },
+  "2": {
+    "titolo": "Giorno 2",
+    "testo": "Oggi niente foto, ma una canzone da ascoltare:",
+    "immagine": "",
+    "link": "https://www.youtube.com/watch?v=..."
+  }
+}

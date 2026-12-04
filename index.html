@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario dell'Avvento</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1a2634;
+      color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #243447;
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      border: 1px solid #384c63;
+    }
+    h1 { color: #f5b041; margin-top: 0; }
+    p { line-height: 1.6; font-size: 1.1rem; }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 16px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 24px;
+      background: #c0392b;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="contenitore">
+    <p>Caricamento sorpresa...</p>
+  </div>
+
+  <script>
+    async function caricaGiorno() {
+      const params = new URLSearchParams(window.location.search);
+      const giorno = parseInt(params.get('giorno'), 10);
+      const testMode = params.get('test') === '1'; // Aggiungi &test=1 all'URL per provare in anticipo
+      const box = document.getElementById('contenitore');
+
+      if (!giorno || giorno < 1 || giorno > 24) {
+        box.innerHTML = '<h1>🎄 Calendario dell\'Avvento</h1><p>Inquadra il QR code del giorno corrispondente!</p>';
+        return;
+      }
+
+      // Controllo anti-spoiler: verifica che sia almeno il giorno X di dicembre 2026
+      const oggi = new Date();
+      const dataSblocco = new Date(2026, 11, giorno); // Mese 11 = Dicembre in JS (0-indexed)
+
+      if (oggi < dataSblocco && !testMode) {
+        box.innerHTML = `<h1>🔒 Casella ${giorno}</h1><p>Troppo presto! Questa sorpresa si sbloccherà il <strong>${giorno} dicembre</strong>.</p>`;
+        return;
+      }
+
+      try {
+        // Parametro nocache per evitare che il browser mostri vecchie versioni del JSON
+        const res = await fetch(`contenuti.json?v=${Date.now()}`);
+        const dati = await res.json();
+        const info = dati[String(giorno)];
+
+        if (!info || (!info.titolo && !info.testo && !info.immagine)) {
+          box.innerHTML = `<h1>🎁 Giorno ${giorno}</h1><p>Gli elfi stanno ancora preparando questa sorpresa. Riprova tra poco!</p>`;
+          return;
+        }
+
+        let html = `<h1>${info.titolo || 'Giorno ' + giorno}</h1>`;
+        if (info.immagine) html += `<img src="${info.immagine}" alt="Sorpresa giorno ${giorno}">`;
+        if (info.testo) html += `<p>${info.testo}</p>`;
+        if (info.link) html += `<a class="btn" href="${info.link}" target="_blank">Apri sorpresa</a>`;
+
+        box.innerHTML = html;
+      } catch (e) {
+        box.innerHTML = '<h1>Errore</h1><p>Impossibile caricare la sorpresa al momento.</p>';
+      }
+    }
+
+    caricaGiorno();
+  </script>
+</body>
+</html>
