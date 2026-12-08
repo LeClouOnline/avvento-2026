@@ -8,14 +8,14 @@
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #243b55 0%, #141e30 100%);
+      background: radial-gradient(circle at center, #2b4464 0%, #141e30 100%);
       color: #f4f4f4;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       text-align: center;
       overflow-x: hidden;
     }
@@ -27,7 +27,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
@@ -36,58 +36,137 @@
       opacity: 0;
     }
 
+    /* Bagliore caldo dietro al pacco */
+    .gift-stage {
+      position: relative;
+      padding: 36px 20px 10px;
+      margin-bottom: 14px;
+    }
+    .gift-stage::before {
+      content: "";
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 290px;
+      height: 290px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(247, 220, 111, 0.22) 0%, rgba(247, 220, 111, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .gift-box {
       position: relative;
-      width: 240px;
+      width: 245px;
       height: 220px;
-      background: linear-gradient(135deg, #c0392b 0%, #96281b 100%);
-      border-radius: 14px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 2px 10px rgba(255,255,255,0.2);
+      background:
+        linear-gradient(125deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 45%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 6px, transparent 6px, transparent 12px),
+        linear-gradient(145deg, #d63031 0%, #96281b 100%);
+      border-radius: 0 0 16px 16px;
+      box-shadow:
+        0 24px 45px rgba(0, 0, 0, 0.55),
+        inset 0 8px 14px rgba(0, 0, 0, 0.28),
+        inset 0 -3px 8px rgba(255, 255, 255, 0.15);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      margin: 30px auto 24px;
+      margin: 0 auto;
       cursor: pointer;
-      animation: idleWobble 2.5s infinite ease-in-out;
+      z-index: 1;
+      animation: idleWobble 2.6s infinite ease-in-out;
+    }
+
+    /* Fiocco tridimensionale sopra il coperchio */
+    .gift-bow {
+      position: absolute;
+      top: -54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 36px;
+      z-index: 2;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bow-loop {
+      position: absolute;
+      top: 2px;
+      width: 54px;
+      height: 32px;
+      border: 7px solid #f7dc6f;
+      background: linear-gradient(135deg, #b7950b, #f9e79f);
+      border-radius: 50% 50% 10% 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35), inset 0 2px 4px rgba(255,255,255,0.6);
+    }
+    .bow-loop.left {
+      left: 4px;
+      transform: rotate(-16deg);
+    }
+    .bow-loop.right {
+      right: 4px;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(16deg);
+    }
+    .bow-knot {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 24px;
+      background: linear-gradient(180deg, #fcf3cf 0%, #d4ac0d 100%);
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+      z-index: 3;
     }
 
     /* Coperchio del pacco */
     .gift-lid {
       position: absolute;
-      top: -22px;
-      left: -10px;
-      width: 260px;
+      top: -24px;
+      left: -11px;
+      width: 267px;
       height: 44px;
-      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      background: linear-gradient(180deg, #ff5252 0%, #c0392b 100%);
       border-radius: 10px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.35);
       z-index: 3;
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .gift-wrapper.opening .gift-lid {
-      transform: translateY(-70px) rotate(-12deg);
+    .gift-wrapper.opening .gift-lid,
+    .gift-wrapper.opening .gift-bow {
+      transform: translateY(-75px) rotate(-12deg);
+    }
+    .gift-wrapper.opening .gift-bow {
+      transform: translateX(-50%) translateY(-75px) rotate(-12deg);
     }
 
-    /* Nastri dorati */
+    /* Nastri dorati con effetto raso e bordino */
     .ribbon-v {
       position: absolute;
-      width: 34px;
+      width: 36px;
       height: 100%;
-      background: linear-gradient(90deg, #d4ac0d, #f7dc6f, #d4ac0d);
+      background: linear-gradient(90deg, #b7950b 0%, #f7dc6f 30%, #fcf3cf 50%, #f7dc6f 70%, #b7950b 100%);
+      border-left: 1px dashed rgba(255,255,255,0.65);
+      border-right: 1px dashed rgba(255,255,255,0.65);
       left: 50%;
       transform: translateX(-50%);
       z-index: 1;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
     }
     .ribbon-h {
       position: absolute;
-      height: 34px;
+      height: 36px;
       width: 100%;
-      background: linear-gradient(180deg, #d4ac0d, #f7dc6f, #d4ac0d);
-      top: 50%;
+      background: linear-gradient(180deg, #b7950b 0%, #f7dc6f 30%, #fcf3cf 50%, #f7dc6f 70%, #b7950b 100%);
+      border-top: 1px dashed rgba(255,255,255,0.65);
+      border-bottom: 1px dashed rgba(255,255,255,0.65);
+      top: 52%;
       transform: translateY(-50%);
       z-index: 1;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
     }
     .gift-lid .ribbon-v {
       height: 100%;
@@ -98,107 +177,152 @@
     .gift-tag {
       position: relative;
       z-index: 5;
-      background: #fffdf7;
+      background: linear-gradient(180deg, #fffef9 0%, #f9f3e3 100%);
       color: #1a2634;
-      padding: 12px 18px;
-      border-radius: 8px;
+      padding: 13px 20px 11px;
+      border-radius: 10px;
       border: 2px solid #d4ac0d;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
       transform: rotate(-3deg);
+    }
+    /* Occhiello dorato sull'etichetta */
+    .gift-tag::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #96281b;
+      border: 1.5px solid #d4ac0d;
     }
     .gift-tag .brand {
       display: block;
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: bold;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       color: #96281b;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
     .gift-tag .day-badge {
       display: inline-block;
-      margin-top: 4px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      margin-top: 5px;
+      padding: 2px 10px;
+      background: #f3e5ab;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #555;
+      letter-spacing: 1.2px;
+      color: #5c4305;
     }
 
     /* Testo istruzioni scuotimento */
     .shake-prompt {
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.35rem;
+      font-weight: 800;
       color: #f7dc6f;
-      margin: 8px 0 6px;
+      margin: 6px 0 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
     .phone-icon {
       display: inline-block;
+      font-size: 1.5rem;
       animation: shakePhone 1.2s infinite ease-in-out;
     }
     .sub-hint {
-      font-size: 0.9rem;
-      color: #bdc3c7;
-      margin: 0 0 16px;
+      font-size: 0.95rem;
+      color: #d5dce2;
+      margin: 0 0 18px;
+      line-height: 1.4;
+    }
+
+    /* Pulsante iOS ben visibile */
+    .btn-ios-shake {
+      display: none;
+      width: 100%;
+      max-width: 320px;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #f9e79f 0%, #f1c40f 50%, #d4ac0d 100%);
+      color: #141e30;
+      border: 2px solid #fff9db;
+      border-radius: 50px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(241, 196, 15, 0.45), 0 4px 10px rgba(0,0,0,0.35);
+      animation: pulseBtn 1.8s infinite ease-in-out;
+      transition: transform 0.15s ease;
+    }
+    .btn-ios-shake:active {
+      transform: scale(0.96);
     }
 
     /* --- SCHEDA CONTENUTO SBLOCCATO --- */
     .card {
       display: none;
       background: #243447;
-      border-radius: 16px;
-      padding: 28px;
-      max-width: 480px;
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 500px;
       width: 100%;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
       border: 1px solid #384c63;
       animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .card.visible { display: block; }
-    .card h1 { color: #f5b041; margin-top: 0; font-size: 1.6rem; }
-    .card p { line-height: 1.6; font-size: 1.1rem; }
+
+    /* Espansione a tutto schermo quando c'è un'immagine */
+    .card.has-image {
+      max-width: 96vw;
+      width: 96vw;
+      padding: 18px 14px 22px;
+    }
+    @media (min-width: 960px) {
+      .card.has-image {
+        max-width: 900px;
+        padding: 24px;
+      }
+    }
+
+    .card h1 { color: #f5b041; margin: 0 0 12px; font-size: 1.55rem; }
+    .card p { line-height: 1.6; font-size: 1.1rem; margin: 12px 0 0; }
     .card img {
-      max-width: 100%;
-      border-radius: 10px;
-      margin: 16px 0;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 12px 24px;
-      background: #c0392b;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-      border: none;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .btn-gold {
-      background: #d4ac0d;
-      color: #141e30;
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 8px auto 12px;
+      background: rgba(15, 23, 36, 0.4);
     }
 
     /* Animazioni */
     @keyframes idleWobble {
       0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(-2deg); }
-      40% { transform: rotate(2deg); }
-      60% { transform: rotate(-1deg); }
-      80% { transform: rotate(1deg); }
+      20% { transform: rotate(-2.2deg); }
+      40% { transform: rotate(2.2deg); }
+      60% { transform: rotate(-1.2deg); }
+      80% { transform: rotate(1.2deg); }
     }
     @keyframes shakePhone {
       0%, 100% { transform: rotate(0deg); }
       25% { transform: rotate(-18deg); }
       75% { transform: rotate(18deg); }
     }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(241, 196, 15, 0.45); }
+      50% { transform: scale(1.04); box-shadow: 0 10px 30px rgba(241, 196, 15, 0.7); }
+    }
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.85) translateY(15px); }
+      from { opacity: 0; transform: scale(0.88) translateY(15px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
@@ -207,13 +331,20 @@
 
   <!-- 1. SCHERMATA PACCO REGALO -->
   <div class="gift-wrapper" id="giftScreen" style="display: none;">
-    <div class="gift-box" id="giftBox">
-      <div class="gift-lid"><div class="ribbon-v"></div></div>
-      <div class="ribbon-v"></div>
-      <div class="ribbon-h"></div>
-      <div class="gift-tag">
-        <span class="brand">le Clou online</span>
-        <span class="day-badge" id="tagDay">Giorno --</span>
+    <div class="gift-stage">
+      <div class="gift-box" id="giftBox">
+        <div class="gift-bow">
+          <div class="bow-loop left"></div>
+          <div class="bow-loop right"></div>
+          <div class="bow-knot"></div>
+        </div>
+        <div class="gift-lid"><div class="ribbon-v"></div></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+        <div class="gift-tag">
+          <span class="brand">le Clou online</span>
+          <span class="day-badge" id="tagDay">Giorno --</span>
+        </div>
       </div>
     </div>
 
@@ -224,8 +355,8 @@
     <p class="sub-hint" id="subHint">Agita il telefono per scartare la sorpresa di oggi</p>
 
     <!-- Pulsante visibile su iOS per autorizzare l'accelerometro -->
-    <button class="btn btn-gold" id="iosPermBtn" style="display: none;">
-      Attiva sensore e scuoti
+    <button class="btn-ios-shake" id="iosPermBtn">
+      ✨ Tocca qui e scuoti il telefono
     </button>
   </div>
 
@@ -319,6 +450,10 @@
         return;
       }
 
+      if (datiGiorno.immagine) {
+        box.classList.add('has-image');
+      }
+
       let html = `<h1>${datiGiorno.titolo || 'Giorno ' + giorno}</h1>`;
       if (datiGiorno.immagine) html += `<img src="${datiGiorno.immagine}" alt="Sorpresa giorno ${giorno}">`;
       if (datiGiorno.testo) html += `<p>${datiGiorno.testo}</p>`;
@@ -330,7 +465,7 @@
       // Gestione permessi specifica per iOS 13+ (Safari su iPhone/iPad)
       if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
         iosPermBtn.style.display = 'inline-block';
-        subHint.textContent = 'Su iPhone tocca il pulsante qui sotto, poi scuoti il telefono';
+        subHint.textContent = 'Su iPhone attiva prima il sensore con il pulsante qui sotto:';
 
         iosPermBtn.addEventListener('click', async () => {
           try {
@@ -340,7 +475,6 @@
               subHint.textContent = 'Perfetto! Ora scuoti il telefono per aprire';
               ascoltaAccelerometro();
             } else {
-              // Se l'utente rifiuta il sensore, apre con un tocco sul pacco
               apriPacco();
             }
           } catch (err) {
@@ -352,7 +486,7 @@
         ascoltaAccelerometro();
       }
 
-      // Fallback di emergenza: se qualcuno è da PC o ha sensori bloccati, un doppio tap sul pacco lo apre
+      // Fallback di emergenza: doppio tap sul pacco
       let tapCount = 0;
       giftBox.addEventListener('click', () => {
         tapCount++;
@@ -362,7 +496,7 @@
 
     function ascoltaAccelerometro() {
       let lastX = null, lastY = null, lastZ = null;
-      const sogliaScuotimento = 18; // Sensibilità dello scuotimento (più basso = più sensibile)
+      const sogliaScuotimento = 18;
 
       window.addEventListener('devicemotion', (event) => {
         if (isOpened) return;
@@ -386,7 +520,7 @@
       });
     }
 
-inizializza();
+    inizializza();
   </script>
 
   <!-- Contatore visite GoatCounter -->
