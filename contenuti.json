@@ -13,7 +13,7 @@
   },
   "3": {
     "titolo": "Giorno 3",
-    "testo": "",
+    "testo": "INSERISCI QUI IL TESTO",
     "immagine": "",
     "link": ""
   },
@@ -34,6 +34,12 @@
     "testo": "",
     "immagine": "media/giorno6.png",
     "link": ""
+  },
+  "7": {
+    "titolo": "Giorno 7",
+    "testo": "",
+    "immagine": "",
+    "link": "https://open.spotify.com/intl-it/track/3Gjorz2KEqXMOVb3CjLmKG?si=073e3013a2334a29"
   },
   "8": {
     "titolo": "Giorno 8",
