@@ -13,9 +13,9 @@
   },
   "3": {
     "titolo": "Giorno 3",
-    "testo": "INSERISCI QUI IL TESTO",
+    "testo": "",
     "immagine": "",
-    "link": ""
+    "link": "https://open.spotify.com/playlist/5ic6aSILEd3Gu1O0D6YTh2?si=0PxQOscGS56uV1KUpByiPA"
   },
   "4": {
     "titolo": "Giorno 4",
@@ -52,5 +52,11 @@
     "testo": "",
     "immagine": "media/giorno9.jpeg",
     "link": ""
+  },
+    "10": {
+    "titolo": "Giorno 10",
+    "testo": "",
+    "immagine": "",
+    "link": "https://open.spotify.com/playlist/5ic6aSILEd3Gu1O0D6YTh2?si=0PxQOscGS56uV1KUpByiPA"
   }
 }
