@@ -2,11 +2,11 @@
 <html lang="it">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M4SZH2GN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>le Clou online - Calendario dell'Avvento</title>
@@ -310,6 +310,23 @@
       background: rgba(15, 23, 36, 0.4);
     }
 
+    /* Link Instagram sotto le immagini */
+    .footer-instagram {
+      margin-top: 18px !important;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.98rem !important;
+    }
+    .footer-instagram a {
+      color: #f7dc6f;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-instagram a:hover {
+      opacity: 0.85;
+    }
+
     /* Animazioni */
     @keyframes idleWobble {
       0%, 100% { transform: rotate(0deg); }
@@ -385,6 +402,16 @@
     let isOpened = false;
     let datiGiorno = null;
 
+    function tracciaGiornoAnalytics(numGiorno) {
+      document.title = `Giorno ${numGiorno} - le Clou online`;
+      if (typeof gtag === 'function') {
+        gtag('event', 'page_view', {
+          page_title: `Giorno ${numGiorno}`,
+          page_location: `${window.location.origin}${window.location.pathname}?giorno=${numGiorno}`
+        });
+      }
+    }
+
     async function inizializza() {
       if (!giorno || giorno < 1 || giorno > 24) {
         box.classList.add('visible');
@@ -402,11 +429,16 @@
         return;
       }
 
-      // Pre-carica i dati del JSON in background mentre il pacco è chiuso
+      // Pre-carica i dati del JSON e l'eventuale immagine mentre il pacco è chiuso
       try {
-        const res = await fetch(`contenuti.json?v=${Date.now()}`);
+        const res = await fetch('contenuti.json?v=1');
         const dati = await res.json();
         datiGiorno = dati[String(giorno)];
+
+        if (datiGiorno && datiGiorno.immagine) {
+          const preloadImg = new Image();
+          preloadImg.src = datiGiorno.immagine;
+        }
       } catch (e) {
         datiGiorno = { errore: true };
       }
@@ -438,6 +470,7 @@
 
     function mostraContenuto() {
       box.classList.add('visible');
+      tracciaGiornoAnalytics(giorno);
 
       if (!datiGiorno || datiGiorno.errore) {
         box.innerHTML = '<h1>Errore</h1><p>Impossibile caricare la sorpresa al momento. Riprova tra poco!</p>';
@@ -447,7 +480,9 @@
       // Se c'è un link, apre subito il link appena si scarta il pacco
       if (datiGiorno.link) {
         box.innerHTML = `<h1>🎁 ${datiGiorno.titolo || 'Sorpresa!'}</h1><p>Apertura in corso...</p>`;
-        window.location.href = datiGiorno.link;
+        setTimeout(() => {
+          window.location.href = datiGiorno.link;
+        }, 180);
         return;
       }
 
@@ -461,8 +496,15 @@
       }
 
       let html = `<h1>${datiGiorno.titolo || 'Giorno ' + giorno}</h1>`;
-      if (datiGiorno.immagine) html += `<img src="${datiGiorno.immagine}" alt="Sorpresa giorno ${giorno}">`;
-      if (datiGiorno.testo) html += `<p>${datiGiorno.testo}</p>`;
+      if (datiGiorno.immagine) {
+        html += `<img src="${datiGiorno.immagine}" decoding="async" alt="Sorpresa giorno ${giorno}">`;
+      }
+      if (datiGiorno.testo) {
+        html += `<p>${datiGiorno.testo}</p>`;
+      }
+      if (datiGiorno.immagine) {
+        html += `<p class="footer-instagram"><a href="https://www.instagram.com/leclouonline/" target="_blank" rel="noopener noreferrer">Guarda anche la nostra pagina!</a></p>`;
+      }
 
       box.innerHTML = html;
     }
