@@ -450,23 +450,17 @@
     function tracciaGiornoAnalytics(numGiorno) {
   document.title = `Giorno ${numGiorno} - le Clou online`;
 
-  // Non invia dati in modalità test (?test=1)
   if (testMode) return;
 
-  // Chiave univoca salvata sul dispositivo per ciascuno dei 24 QR code
   const chiaveStorage = `avvento2026_visto_giorno_${numGiorno}`;
-
-  // Se questo dispositivo ha già aperto questo QR code, esce senza ricontare
   if (localStorage.getItem(chiaveStorage) === '1') {
     return;
   }
 
-  // Segna il QR code come già visto su questo dispositivo
   localStorage.setItem(chiaveStorage, '1');
 
   if (typeof gtag === 'function') {
-    gtag('event', 'apertura_unica_giorno', {
-      giorno_numero: `Giorno ${numGiorno}`,
+    gtag('event', 'page_view', {
       page_title: `Giorno ${numGiorno}`,
       page_location: `${window.location.origin}${window.location.pathname}?giorno=${numGiorno}`
     });
