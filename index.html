@@ -8,8 +8,48 @@
     gtag('js', new Date());
   </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>le Clou online - Calendario dell'Avvento</title>
+  .card img {
+  cursor: zoom-in;
+}
+
+/* Lightbox per zoom a schermo intero */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 24, 0.96);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  touch-action: pinch-zoom pan-x pan-y;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(36, 52, 71, 0.85);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10000;
+}
   <style>
     * { box-sizing: border-box; }
     body {
@@ -387,7 +427,10 @@
   <div class="card" id="contenitore">
     <p>Caricamento sorpresa...</p>
   </div>
-
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Chiudi zoom">✕</button>
+    <img id="lightboxImg" src="" alt="Immagine ingrandita">
+  </div>
   <script>
     const params = new URLSearchParams(window.location.search);
     const giorno = parseInt(params.get('giorno'), 10);
@@ -507,6 +550,14 @@
       }
 
       box.innerHTML = html;
+      const imgCard = box.querySelector('img');
+if (imgCard) {
+  imgCard.addEventListener('click', () => {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = imgCard.src;
+    lb.classList.add('open');
+  });
+}
     }
 
     function attivaRilevamentoScuotimento() {
@@ -567,7 +618,13 @@
         lastZ = acc.z;
       });
     }
-
+const lightbox = document.getElementById('lightbox');
+document.getElementById('lightboxClose').addEventListener('click', () => {
+  lightbox.classList.remove('open');
+});
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.classList.remove('open');
+});
     inizializza();
   </script>
 
