@@ -448,24 +448,25 @@
     let datiGiorno = null;
 
     function tracciaGiornoAnalytics(numGiorno) {
-  document.title = `Giorno ${numGiorno} - le Clou online`;
+      document.title = `Giorno ${numGiorno} - le Clou online`;
 
-  if (testMode) return;
+      if (testMode) return;
 
-  const chiaveStorage = `avvento2026_visto_giorno_${numGiorno}`;
-  if (localStorage.getItem(chiaveStorage) === '1') {
-    return;
-  }
+      const chiaveStorage = `avvento2026_visto_giorno_${numGiorno}`;
+      if (localStorage.getItem(chiaveStorage) === '1') {
+        return;
+      }
 
-  localStorage.setItem(chiaveStorage, '1');
+      localStorage.setItem(chiaveStorage, '1');
 
-  if (typeof gtag === 'function') {
-    gtag('event', 'page_view', {
-      page_title: `Giorno ${numGiorno}`,
-      page_location: `${window.location.origin}${window.location.pathname}?giorno=${numGiorno}`
-    });
-  }
-}
+      if (typeof gtag === 'function') {
+        gtag('event', 'page_view', {
+          page_title: `Giorno ${numGiorno}`,
+          page_location: `${window.location.origin}${window.location.pathname}?giorno=${numGiorno}`,
+          transport_type: 'beacon'
+        });
+      }
+    }
 
     async function inizializza() {
       if (!giorno || giorno < 1 || giorno > 24) {
@@ -537,7 +538,7 @@
         box.innerHTML = `<h1>🎁 ${datiGiorno.titolo || 'Sorpresa!'}</h1><p>Apertura in corso...</p>`;
         setTimeout(() => {
           window.location.href = datiGiorno.link;
-        }, 180);
+        }, 400);
         return;
       }
 
