@@ -53,10 +53,31 @@
     "immagine": "media/giorno9.jpeg",
     "link": ""
   },
-    "10": {
+  "10": {
     "titolo": "Giorno 10",
     "testo": "",
     "immagine": "",
     "link": "https://open.spotify.com/playlist/5ic6aSILEd3Gu1O0D6YTh2?si=e825292a78604ea0&pt=133ddba77a01d3b4f31f92690e866d6f"
+  },
+  "11": {
+    "titolo": "Uni Wrapped 2026",
+    "testo": "",
+    "immagine": "",
+    "link": "",
+    "wrapped": [
+      "media/wrapped/00-cover.jpeg",
+      "media/wrapped/01.jpeg",
+      "media/wrapped/02.jpeg",
+      "media/wrapped/03.jpeg",
+      "media/wrapped/04.jpeg",
+      "media/wrapped/05.jpeg",
+      "media/wrapped/06.jpeg",
+      "media/wrapped/07.jpeg",
+      "media/wrapped/08.jpeg",
+      "media/wrapped/09.jpeg",
+      "media/wrapped/10.jpeg",
+      "media/wrapped/11.jpeg",
+      "media/wrapped/12.jpeg"
+    ]
   }
 }
