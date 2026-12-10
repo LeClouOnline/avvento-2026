@@ -9,7 +9,7 @@
   gtag('config', 'G-XP1V2NKGLN', { send_page_view: false });
 </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>le Clou online - Calendario dell'Avvento</title>
   <style>
     * { box-sizing: border-box; }
@@ -21,6 +21,7 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
       padding: 16px;
       text-align: center;
@@ -312,6 +313,18 @@
       cursor: zoom-in;
     }
 
+    .redirect-fallback {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 20px;
+      border-radius: 99px;
+      background: #f7dc6f;
+      color: #141e30;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
     /* Link Instagram sotto le immagini */
     .footer-instagram {
       margin-top: 18px !important;
@@ -366,6 +379,129 @@
       z-index: 10000;
     }
 
+    /* --- PLAYER WRAPPED STILE SPOTIFY --- */
+    .wrapped-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 5000;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .wrapped-overlay.open {
+      display: flex;
+    }
+    .wrapped-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 460px;
+      background: #050505;
+      overflow: hidden;
+      touch-action: none;
+    }
+    /* Sfumatura leggera in alto per rendere le barre sempre visibili */
+    .wrapped-stage::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+      z-index: 15;
+      pointer-events: none;
+    }
+    .wrapped-bars {
+      position: absolute;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .wrapped-bar {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .wrapped-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 99px;
+      will-change: width;
+    }
+    .wrapped-slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      animation: wrappedFade 0.22s ease;
+    }
+    .wrapped-hint {
+      position: absolute;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.62);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.78rem;
+      padding: 7px 14px;
+      border-radius: 99px;
+      white-space: nowrap;
+      z-index: 20;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .wrapped-end-actions {
+      display: none;
+      position: absolute;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      left: 16px;
+      right: 16px;
+      gap: 10px;
+      justify-content: center;
+      z-index: 30;
+    }
+    .wrapped-end-actions.visible {
+      display: flex;
+    }
+    .wrapped-btn {
+      padding: 12px 18px;
+      border-radius: 99px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wrapped-btn-replay {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .wrapped-btn-ig {
+      background: #f7dc6f;
+      color: #141e30;
+    }
+
     /* Animazioni */
     @keyframes idleWobble {
       0%, 100% { transform: rotate(0deg); }
@@ -386,6 +522,10 @@
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.88) translateY(15px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes wrappedFade {
+      from { opacity: 0.35; transform: scale(1.015); }
+      to { opacity: 1; transform: scale(1); }
     }
   </style>
 </head>
@@ -417,7 +557,7 @@
     <p class="sub-hint" id="subHint">Agita il telefono per scartare la sorpresa di oggi</p>
 
     <!-- Pulsante visibile su iOS per autorizzare l'accelerometro -->
-    <button class="btn-ios-shake" id="iosPermBtn">
+    <button class="btn-ios-shake" id="iosPermBtn" type="button">
       ✨ Tocca qui e scuoti il telefono
     </button>
   </div>
@@ -429,8 +569,21 @@
 
   <!-- 3. LIGHTBOX ZOOM IMMAGINE -->
   <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Chiudi zoom">✕</button>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Chiudi zoom">✕</button>
     <img id="lightboxImg" src="" alt="Immagine ingrandita">
+  </div>
+
+  <!-- 4. PLAYER WRAPPED STILE SPOTIFY -->
+  <div class="wrapped-overlay" id="wrappedOverlay">
+    <div class="wrapped-stage" id="wrappedStage">
+      <div class="wrapped-bars" id="wrappedBars"></div>
+      <img class="wrapped-slide-img" id="wrappedImg" src="" alt="Uni Wrapped 2026">
+      <div class="wrapped-hint" id="wrappedHint">Tocca o scorri • Tieni premuto per pausa</div>
+      <div class="wrapped-end-actions" id="wrappedEndActions">
+        <button class="wrapped-btn wrapped-btn-replay" id="wrappedReplayBtn" type="button">↻ Rivedi</button>
+        <a class="wrapped-btn wrapped-btn-ig" href="https://www.instagram.com/leclouonline/" target="_blank" rel="noopener noreferrer">Seguici su Instagram</a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -446,6 +599,7 @@
 
     let isOpened = false;
     let datiGiorno = null;
+    let erroreCaricamento = false;
 
     function tracciaGiornoAnalytics(numGiorno) {
       document.title = `Giorno ${numGiorno} - le Clou online`;
@@ -453,15 +607,19 @@
       if (testMode) return;
 
       const chiaveStorage = `avvento2026_visto_giorno_${numGiorno}`;
-      if (localStorage.getItem(chiaveStorage) === '1') {
-        return;
+      try {
+        if (localStorage.getItem(chiaveStorage) === '1') {
+          return;
+        }
+        localStorage.setItem(chiaveStorage, '1');
+      } catch (e) {
+        // Browser con storage bloccato: prosegue senza interrompere la pagina
       }
-
-      localStorage.setItem(chiaveStorage, '1');
 
       if (typeof gtag === 'function') {
         gtag('event', 'page_view', {
           page_title: `Giorno ${numGiorno}`,
+          page_path: `/giorno-${numGiorno}`,
           page_location: `${window.location.origin}${window.location.pathname}?giorno=${numGiorno}`,
           transport_type: 'beacon'
         });
@@ -487,16 +645,21 @@
 
       // Pre-carica i dati del JSON e l'eventuale immagine mentre il pacco è chiuso
       try {
-        const res = await fetch('contenuti.json?v=1');
+        const res = await fetch('contenuti.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const dati = await res.json();
-        datiGiorno = dati[String(giorno)];
+        datiGiorno = dati[String(giorno)] || null;
 
         if (datiGiorno && datiGiorno.immagine) {
           const preloadImg = new Image();
           preloadImg.src = datiGiorno.immagine;
         }
+        if (datiGiorno && Array.isArray(datiGiorno.wrapped) && datiGiorno.wrapped.length > 0) {
+          const preloadFirst = new Image();
+          preloadFirst.src = datiGiorno.wrapped[0];
+        }
       } catch (e) {
-        datiGiorno = { errore: true };
+        erroreCaricamento = true;
       }
 
       // Mostra il pacco chiuso
@@ -525,25 +688,43 @@
     }
 
     function mostraContenuto() {
-      box.classList.add('visible');
-      tracciaGiornoAnalytics(giorno);
-
-      if (!datiGiorno || datiGiorno.errore) {
+      if (erroreCaricamento) {
+        box.classList.add('visible');
         box.innerHTML = '<h1>Errore</h1><p>Impossibile caricare la sorpresa al momento. Riprova tra poco!</p>';
         return;
       }
 
-      // Se c'è un link, apre subito il link appena si scarta il pacco
-      if (datiGiorno.link) {
-        box.innerHTML = `<h1>🎁 ${datiGiorno.titolo || 'Sorpresa!'}</h1><p>Apertura in corso...</p>`;
-        setTimeout(() => {
-          window.location.href = datiGiorno.link;
-        }, 400);
+      const haWrapped = datiGiorno && Array.isArray(datiGiorno.wrapped) && datiGiorno.wrapped.length > 0;
+      const haContenuto = datiGiorno && (datiGiorno.link || datiGiorno.immagine || datiGiorno.testo || haWrapped);
+
+      if (!haContenuto) {
+        box.classList.add('visible');
+        box.innerHTML = `<h1>🎁 Giorno ${giorno}</h1><p>Gli elfi di <strong>le Clou online</strong> stanno ancora impacchettando questa sorpresa. Riprova tra poco!</p>`;
         return;
       }
 
-      if (!datiGiorno.titolo && !datiGiorno.testo && !datiGiorno.immagine) {
-        box.innerHTML = `<h1>🎁 Giorno ${giorno}</h1><p>Gli elfi di <strong>le Clou online</strong> stanno ancora impacchettando questa sorpresa. Riprova tra poco!</p>`;
+      // Traccia 1 volta per dispositivo/giorno solo quando la sorpresa viene effettivamente scartata
+      tracciaGiornoAnalytics(giorno);
+
+      // Se è un Wrapped scorribile stile Spotify
+      if (haWrapped) {
+        box.classList.remove('visible');
+        avviaWrapped(datiGiorno.wrapped);
+        return;
+      }
+
+      box.classList.add('visible');
+
+      // Se c'è un link esterno, reindirizza con pulsante di emergenza cliccabile
+      if (datiGiorno.link) {
+        box.innerHTML = `
+          <h1>🎁 ${datiGiorno.titolo || 'Sorpresa!'}</h1>
+          <p>Apertura in corso...</p>
+          <a class="redirect-fallback" href="${datiGiorno.link}">Apri manualmente</a>
+        `;
+        setTimeout(() => {
+          window.location.href = datiGiorno.link;
+        }, 500);
         return;
       }
 
@@ -633,12 +814,167 @@
       });
     }
 
+    // --- LIGHTBOX ---
     const lightbox = document.getElementById('lightbox');
     document.getElementById('lightboxClose').addEventListener('click', () => {
       lightbox.classList.remove('open');
     });
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    // --- LOGICA PLAYER WRAPPED ---
+    const WRAPPED_DURATION = 6000; // 6 secondi per slide
+    let wrappedSlides = [];
+    let wrappedIndex = 0;
+    let wrappedPaused = false;
+    let wrappedElapsed = 0;
+    let wrappedLastTick = 0;
+    let wrappedRafId = null;
+
+    const wrappedOverlay = document.getElementById('wrappedOverlay');
+    const wrappedStage = document.getElementById('wrappedStage');
+    const wrappedBars = document.getElementById('wrappedBars');
+    const wrappedImg = document.getElementById('wrappedImg');
+    const wrappedHint = document.getElementById('wrappedHint');
+    const wrappedEndActions = document.getElementById('wrappedEndActions');
+    const wrappedReplayBtn = document.getElementById('wrappedReplayBtn');
+
+    function avviaWrapped(slides) {
+      wrappedSlides = slides;
+      wrappedBars.innerHTML = slides
+        .map(() => '<div class="wrapped-bar"><div class="wrapped-bar-fill"></div></div>')
+        .join('');
+
+      wrappedOverlay.classList.add('open');
+      mostraSlideWrapped(0);
+    }
+
+    function mostraSlideWrapped(index) {
+      if (index < 0) index = 0;
+      if (index >= wrappedSlides.length) index = wrappedSlides.length - 1;
+
+      wrappedIndex = index;
+      wrappedElapsed = 0;
+      wrappedLastTick = performance.now();
+
+      // Forza animazione fluida al cambio immagine
+      wrappedImg.style.animation = 'none';
+      wrappedImg.offsetHeight;
+      wrappedImg.style.animation = '';
+      wrappedImg.src = wrappedSlides[index];
+
+      // Pre-carica le 2 slide successive per scorrimento istantaneo
+      for (let offset = 1; offset <= 2; offset++) {
+        if (index + offset < wrappedSlides.length) {
+          const nextPreload = new Image();
+          nextPreload.src = wrappedSlides[index + offset];
+        }
+      }
+
+      // Aggiorna stato barre
+      const fills = wrappedBars.querySelectorAll('.wrapped-bar-fill');
+      fills.forEach((fill, i) => {
+        if (i < index) fill.style.width = '100%';
+        else fill.style.width = '0%';
+      });
+
+      const isLast = index === wrappedSlides.length - 1;
+      wrappedHint.style.display = index === 0 ? 'block' : 'none';
+      wrappedEndActions.classList.toggle('visible', isLast);
+
+      if (wrappedRafId) cancelAnimationFrame(wrappedRafId);
+      wrappedRafId = requestAnimationFrame(aggiornaBarraWrapped);
+    }
+
+    function aggiornaBarraWrapped(now) {
+      if (!wrappedPaused) {
+        wrappedElapsed += now - wrappedLastTick;
+        const pct = Math.min(100, (wrappedElapsed / WRAPPED_DURATION) * 100);
+        const fills = wrappedBars.querySelectorAll('.wrapped-bar-fill');
+        if (fills[wrappedIndex]) {
+          fills[wrappedIndex].style.width = pct + '%';
+        }
+
+        if (wrappedElapsed >= WRAPPED_DURATION) {
+          if (wrappedIndex < wrappedSlides.length - 1) {
+            mostraSlideWrapped(wrappedIndex + 1);
+            return;
+          } else {
+            return; // Si ferma sull'ultima slide
+          }
+        }
+      }
+      wrappedLastTick = now;
+      wrappedRafId = requestAnimationFrame(aggiornaBarraWrapped);
+    }
+
+    // Gestione tap sinistra/destra, swipe e pausa tenendo premuto
+    let pStartX = 0;
+    let pStartTime = 0;
+    let holdTimer = null;
+    let wasHold = false;
+
+    wrappedStage.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    wrappedStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button')) return;
+      pStartX = e.clientX;
+      pStartTime = performance.now();
+      wasHold = false;
+
+      holdTimer = setTimeout(() => {
+        wrappedPaused = true;
+        wasHold = true;
+      }, 180);
+    });
+
+    wrappedStage.addEventListener('pointerup', (e) => {
+      if (e.target.closest('a, button')) return;
+      clearTimeout(holdTimer);
+
+      if (wasHold) {
+        wrappedPaused = false;
+        wrappedLastTick = performance.now();
+        return;
+      }
+
+      const diffX = e.clientX - pStartX;
+      const elapsedTap = performance.now() - pStartTime;
+
+      if (Math.abs(diffX) > 40) {
+        if (diffX < 0) mostraSlideWrapped(wrappedIndex + 1);
+        else mostraSlideWrapped(wrappedIndex - 1);
+      } else if (elapsedTap < 300) {
+        const rect = wrappedStage.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        if (clickX < rect.width * 0.35) {
+          mostraSlideWrapped(wrappedIndex - 1);
+        } else if (wrappedIndex < wrappedSlides.length - 1) {
+          mostraSlideWrapped(wrappedIndex + 1);
+        }
+      }
+    });
+
+    wrappedStage.addEventListener('pointercancel', () => {
+      clearTimeout(holdTimer);
+      wrappedPaused = false;
+      wrappedLastTick = performance.now();
+    });
+
+    // Supporto frecce tastiera su PC
+    window.addEventListener('keydown', (e) => {
+      if (!wrappedOverlay.classList.contains('open')) return;
+      if (e.key === 'ArrowRight' && wrappedIndex < wrappedSlides.length - 1) {
+        mostraSlideWrapped(wrappedIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        mostraSlideWrapped(wrappedIndex - 1);
+      }
+    });
+
+    wrappedReplayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mostraSlideWrapped(0);
     });
 
     inizializza();
