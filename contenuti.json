@@ -79,5 +79,11 @@
       "media/wrapped/11.jpeg",
       "media/wrapped/12.jpeg"
     ]
+  },
+  "12": {
+    "titolo": "Giorno 12",
+    "testo": "",
+    "immagine": "media/giorno12.jpeg",
+    "link": ""
   }
 }
