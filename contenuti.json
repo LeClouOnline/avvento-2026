@@ -91,5 +91,11 @@
     "testo": "",
     "immagine": "media/giorno2.png",
     "link": ""
+  },
+  "14": {
+    "titolo": "Giorno 14",
+    "testo": "",
+    "immagine": "media/giorno14.png",
+    "link": ""
   }
 }
