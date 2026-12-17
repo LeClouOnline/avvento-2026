@@ -109,5 +109,15 @@
     "testo": "",
     "immagine": "media/giorno16.jpg",
     "link": ""
+  },
+  "17": {
+    "titolo": "Giorno 17",
+    "testo": "",
+    "immagine": "",
+    "link": "",
+    "wrapped": [
+      "media/giorno17-1.jpg",
+      "media/giorno17-2.jpg"
+    ]
   }
 }
